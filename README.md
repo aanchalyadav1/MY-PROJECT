@@ -1,130 +1,252 @@
-# RunAnywhere Web Starter App
+# AuraFit - AI Wellness Companion
 
-A minimal React + TypeScript starter app demonstrating **on-device AI in the browser** using the [`@runanywhere/web`](https://www.npmjs.com/package/@runanywhere/web) SDK. All inference runs locally via WebAssembly — no server, no API key, 100% private.
+**Privacy-first AI health and fitness assistant running entirely in your browser**
 
-## Features
+[![RunAnywhere](https://img.shields.io/badge/Powered%20by-RunAnywhere-FF5500?style=flat-square)](https://docs.runanywhere.ai)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-| Tab | What it does |
-|-----|-------------|
-| **Chat** | Stream text from an on-device LLM (LFM2 350M) |
-| **Vision** | Point your camera and describe what the VLM sees (LFM2-VL 450M) |
-| **Voice** | Speak naturally — VAD detects speech, STT transcribes, LLM responds, TTS speaks back |
+![AuraFit](https://img.shields.io/badge/✨-AuraFit-6366f1?style=for-the-badge)
 
-## Quick Start
+---
+
+## 🌟 Features
+
+### 🎙️ Voice AI Assistant
+- **Voice-activated** health coaching with natural conversation
+- **Speech-to-text** transcription (Whisper model)
+- **On-device AI** responses (LFM2 language model)
+- **Text-to-speech** playback with neural voices
+- **Real-time** audio visualization and waveform animations
+
+### 📊 Health Tracking
+- **Daily metrics**: Steps, sleep, water, workouts
+- **Health score** calculation (0-100 scale)
+- **Animated dashboard** with live counters
+- **Progress bars** and circular indicators
+- **Weekly analytics** with Chart.js visualizations
+
+### 🤖 AI-Powered Features
+1. **Health Coach** - Personalized wellness advice
+2. **Daily Summaries** - AI-generated health reports
+3. **Workout Generator** - Custom exercise routines
+4. **Mood Assistant** - Stress relief suggestions
+
+### 🎯 Wellness Tools
+- **Habit Tracker** with streak counting (🔥)
+- **Mood selector** (Happy, Tired, Stressed, Motivated)
+- **Quick activities** (meditation, breathing, walking)
+- **Insights** and personalized tips
+
+### 🎨 Modern UI
+- **Glassmorphism** design with backdrop blur
+- **Gradient themes** (Indigo + Teal)
+- **Smooth animations** (Framer Motion)
+- **Responsive** mobile-first layout
+- **Dark theme** wellness aesthetic
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+# Install dependencies
 npm install
+
+# Start development server
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). Models are downloaded on first use and cached in the browser's Origin Private File System (OPFS).
+Open [http://localhost:5173](http://localhost:5173)
 
-## How It Works
+**Note:** Models download automatically on first use (~425 MB total) and are cached in your browser.
 
-```
-@runanywhere/web (npm package)
-  ├── WASM engine (llama.cpp, whisper.cpp, sherpa-onnx)
-  ├── Model management (download, OPFS cache, load/unload)
-  └── TypeScript API (TextGeneration, STT, TTS, VAD, VLM, VoicePipeline)
-```
+---
 
-The app imports everything from `@runanywhere/web`:
+## 📱 How to Use
 
-```typescript
-import { RunAnywhere, SDKEnvironment } from '@runanywhere/web';
-import { TextGeneration, VLMWorkerBridge } from '@runanywhere/web-llamacpp';
+### Navigation
 
-await RunAnywhere.initialize({ environment: SDKEnvironment.Development });
+| View | Purpose |
+|------|---------|
+| 🏠 **Home** | Hero section + dashboard overview |
+| 💬 **AI Coach** | Voice/text chat with wellness AI |
+| 📊 **Dashboard** | Detailed health metrics |
+| 📝 **Tracker** | Input daily health data |
+| 📈 **Analytics** | 7-day trend visualizations |
+| 😊 **Mood** | Mood-based recommendations |
+| ✅ **Habits** | Track daily habits with streaks |
+| 💪 **Workout** | Generate custom workout routines |
+| 📋 **Summary** | AI-powered daily insights |
 
-// Stream LLM text
-const { stream } = await TextGeneration.generateStream('Hello!', { maxTokens: 200 });
-for await (const token of stream) { console.log(token); }
+### Voice Interaction
 
-// VLM: describe an image
-const result = await VLMWorkerBridge.shared.process(rgbPixels, width, height, 'Describe this.');
-```
+1. Click **"Start Voice Chat"** in AI Coach view
+2. Grant microphone permission
+3. Wait for blue glow (models loading)
+4. Speak your question clearly
+5. Watch AI transcribe, think, and respond
+6. Hear voice response with waveform animation
 
-## Project Structure
+**Example queries:**
+- "Suggest a workout for today"
+- "How can I improve my sleep?"
+- "Give me hydration tips"
+- "What healthy habits should I follow?"
+
+---
+
+## 🏗️ Architecture
+
+### Tech Stack
+
+**Frontend:**
+- React 19 + TypeScript
+- Vite (build tool)
+- Framer Motion (animations)
+- Chart.js (data visualization)
+
+**AI Engine:**
+- [@runanywhere/web](https://www.npmjs.com/package/@runanywhere/web) - Core SDK
+- [@runanywhere/web-llamacpp](https://www.npmjs.com/package/@runanywhere/web-llamacpp) - LLM backend
+- [@runanywhere/web-onnx](https://www.npmjs.com/package/@runanywhere/web-onnx) - Audio backend
+
+### AI Models (All run in browser)
+
+| Model | Size | Purpose |
+|-------|------|---------|
+| LFM2 350M | ~250 MB | Language generation |
+| Whisper Tiny | ~105 MB | Speech-to-text |
+| Piper TTS | ~65 MB | Text-to-speech |
+| Silero VAD | ~5 MB | Voice detection |
+
+**Total:** ~425 MB cached in browser OPFS
+
+---
+
+## 🔒 Privacy Commitment
+
+✅ **100% on-device AI** - All processing happens in your browser  
+✅ **Zero server calls** - No data leaves your device  
+✅ **No API keys** - No external services required  
+✅ **No tracking** - Your health data stays private  
+✅ **Offline capable** - Works after models cached  
+
+**How it works:**
+- AI models compiled to WebAssembly
+- Inference runs on your device's CPU/GPU
+- Models stored in browser's sandboxed OPFS
+- Health data stored in memory only (not persisted)
+
+---
+
+## 🛠️ Development
+
+### Project Structure
 
 ```
 src/
-├── main.tsx              # React root
-├── App.tsx               # Tab navigation (Chat | Vision | Voice)
-├── runanywhere.ts        # SDK init + model catalog + VLM worker
-├── workers/
-│   └── vlm-worker.ts     # VLM Web Worker entry (2 lines)
-├── hooks/
-│   └── useModelLoader.ts # Shared model download/load hook
 ├── components/
-│   ├── ChatTab.tsx        # LLM streaming chat
-│   ├── VisionTab.tsx      # Camera + VLM inference
-│   ├── VoiceTab.tsx       # Full voice pipeline
-│   └── ModelBanner.tsx    # Download progress UI
-└── styles/
-    └── index.css          # Dark theme CSS
+│   ├── AuraFitTab.tsx        # Main app with navigation
+│   ├── HeroSection.tsx       # Animated hero banner
+│   ├── HealthDashboard.tsx   # Metrics cards
+│   ├── HealthTracker.tsx     # Data input form
+│   ├── DailySummary.tsx      # AI summary
+│   ├── WeeklyAnalytics.tsx   # Charts
+│   ├── MoodAssistant.tsx     # Mood suggestions
+│   ├── HabitTracker.tsx      # Habit tracking
+│   ├── WorkoutGenerator.tsx  # Workout AI
+│   └── WaveformAnimation.tsx # Speaking animation
+├── hooks/
+│   └── useModelLoader.ts     # Model management
+├── styles/
+│   └── index.css            # Wellness theme
+├── App.tsx                  # Root component
+├── main.tsx                 # Entry point
+└── runanywhere.ts           # SDK initialization
 ```
 
-## Adding Your Own Models
+### Build & Deploy
 
-Edit the `MODELS` array in `src/runanywhere.ts`:
+```bash
+# Build for production
+npm run build
 
-```typescript
-{
-  id: 'my-custom-model',
-  name: 'My Model',
-  repo: 'username/repo-name',           // HuggingFace repo
-  files: ['model.Q4_K_M.gguf'],         // Files to download
-  framework: LLMFramework.LlamaCpp,
-  modality: ModelCategory.Language,      // or Multimodal, SpeechRecognition, etc.
-  memoryRequirement: 500_000_000,        // Bytes
-}
+# Preview production build
+npm run preview
 ```
 
-Any GGUF model compatible with llama.cpp works for LLM/VLM. STT/TTS/VAD use sherpa-onnx models.
-
-## Deployment
-
-### Vercel
-
+**Deploy to Vercel:**
 ```bash
 npm run build
 npx vercel --prod
 ```
 
-The included `vercel.json` sets the required Cross-Origin-Isolation headers.
+The included `vercel.json` sets required Cross-Origin-Isolation headers.
 
-### Netlify
+### Environment Requirements
 
-Add a `_headers` file:
+- Node.js 18+
+- Chrome 96+ or Edge 96+
+- 4GB+ RAM recommended
 
-```
-/*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: credentialless
-```
+---
 
-### Any static host
+## 📚 Documentation
 
-Serve the `dist/` folder with these HTTP headers on all responses:
+**Comprehensive guides:**
+- [Implementation Guide](./AURAFIT_IMPLEMENTATION.md) - Detailed component docs
+- [RunAnywhere Docs](https://docs.runanywhere.ai) - SDK API reference
 
-```
-Cross-Origin-Opener-Policy: same-origin
-Cross-Origin-Embedder-Policy: credentialless
-```
+**Key concepts:**
+- Voice Pipeline architecture
+- Model coexistence
+- Health score calculation
+- Animation patterns
 
-## Browser Requirements
+---
 
-- Chrome 96+ or Edge 96+ (recommended: 120+)
-- WebAssembly (required)
-- SharedArrayBuffer (requires Cross-Origin Isolation headers)
-- OPFS (for persistent model cache)
+## 🤝 Contributing
 
-## Documentation
+AuraFit is built as a demonstration of RunAnywhere Web SDK capabilities. Feel free to:
 
-- [SDK API Reference](https://docs.runanywhere.ai)
-- [npm package](https://www.npmjs.com/package/@runanywhere/web)
-- [GitHub](https://github.com/RunanywhereAI/runanywhere-sdks)
+- Fork and customize for your needs
+- Submit issues for bugs
+- Suggest new wellness features
+- Share improvements
 
-## License
+---
 
-MIT
+## 🙏 Credits
+
+**Powered by:**
+- [RunAnywhere](https://docs.runanywhere.ai) - On-device AI SDK
+- [Chart.js](https://www.chartjs.org/) - Data visualization
+- [Framer Motion](https://www.framer.com/motion/) - Animations
+- [React](https://react.dev/) - UI framework
+
+**AI Models:**
+- Liquid AI LFM2 350M
+- OpenAI Whisper (via sherpa-onnx)
+- Piper TTS (via sherpa-onnx)
+- Silero VAD
+
+---
+
+## 📄 License
+
+MIT License - See [LICENSE](LICENSE) file for details
+
+---
+
+## 🔗 Links
+
+- **RunAnywhere SDK**: https://docs.runanywhere.ai
+- **npm Package**: https://www.npmjs.com/package/@runanywhere/web
+- **GitHub**: https://github.com/RunanywhereAI/runanywhere-sdks
+
+---
+
+**Transform your health journey with privacy-first AI** ✨
+
+Built with ❤️ using on-device AI • No servers • No tracking • 100% private
+
