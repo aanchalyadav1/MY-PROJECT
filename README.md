@@ -246,7 +246,14 @@ MIT License - See [LICENSE](LICENSE) file for details
 
 ---
 
+## 🧑‍💻 Project built by
+
+- **Aanchal Yadav (Team Leader)**: https://github.com/aanchalyadav1
+- **Aditya Mahajan**: https://github.com/Aditya8369
+
+---
+
 **Transform your health journey with privacy-first AI** ✨
 
-Built with ❤️ using on-device AI • No servers • No tracking • 100% private
+Built with ❤️ by **Team VisionCoders** on-device AI • No servers • No tracking • 100% private
 
