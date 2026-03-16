@@ -64,7 +64,7 @@ body {
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
@@ -78,7 +78,7 @@ h1, h2, h3, h4 {
 .app {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  min-height: 100vh;
   max-width: 100%;
   margin: 0 auto;
 }
@@ -170,6 +170,8 @@ h1, h2, h3, h4 {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   overflow-x: auto;
   scrollbar-width: thin;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .tab-bar::-webkit-scrollbar {
@@ -226,8 +228,8 @@ h1, h2, h3, h4 {
 }
 
 .tab-content {
-  flex: 1;
-  overflow-y: auto;
+  flex: 0 1 auto;
+  overflow-y: visible;
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
@@ -2469,8 +2471,7 @@ h1, h2, h3, h4 {
   backdrop-filter: blur(20px);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 32px;
-  margin-top: auto;
-}
+  }
 
 .footer-content {
   max-width: 1400px;
